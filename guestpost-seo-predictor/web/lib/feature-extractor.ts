@@ -376,7 +376,7 @@ export function extractArticleFeatures(params: {
         counts.set(w, (counts.get(w) ?? 0) + 1);
       }
     }
-    const maxCount = counts.size > 0 ? Math.max(...counts.values()) : 0;
+    const maxCount = counts.size > 0 ? Math.max(...Array.from(counts.values())) : 0;
     keywordDensityPct = Math.min(15.0, (maxCount / wordCount) * 100.0);
   }
 
